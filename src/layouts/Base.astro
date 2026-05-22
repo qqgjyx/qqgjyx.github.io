@@ -36,6 +36,20 @@ const canonical = new URL(
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
 
+    <script is:inline>
+      // Rehydrate persisted theme before first paint to avoid a flash of
+      // wrong-palette. ThemeToggle persists "dark" | "light" to
+      // localStorage.theme; absence means follow OS via prefers-color-scheme.
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.dataset.theme = t;
+        }
+      } catch {
+        /* localStorage blocked — fall through to OS preference */
+      }
+    </script>
+
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.toString()} />

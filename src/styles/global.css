@@ -29,8 +29,18 @@
     sans-serif;
 }
 
+/*
+  Theme switching:
+  - Default = light (Latte) from @theme above.
+  - OS dark preference flips to Mocha — UNLESS user has explicitly chosen
+    light via the toggle (data-theme="light"), in which case OS preference
+    is ignored.
+  - Explicit data-theme="dark" forces Mocha regardless of OS.
+  ThemeToggle writes data-theme on <html>; head-side init script
+  rehydrates it from localStorage before paint to avoid FOUC.
+*/
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-bg: #1e1e2e;
     --color-fg: #cdd6f4;
     --color-fg-muted: #a6adc8;
@@ -40,6 +50,17 @@
     --color-rule: #45475a;
     --color-accent: #cba6f7;
   }
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #1e1e2e;
+  --color-fg: #cdd6f4;
+  --color-fg-muted: #a6adc8;
+  --color-link: #89b4fa;
+  --color-link-hover: #89dceb;
+  --color-card-bg: #313244;
+  --color-rule: #45475a;
+  --color-accent: #cba6f7;
 }
 
 @layer base {
@@ -71,9 +92,12 @@
     background: rgba(124, 127, 147, 0.25);
   }
   @media (prefers-color-scheme: dark) {
-    ::selection {
+    :root:not([data-theme="light"]) ::selection {
       background: rgba(147, 153, 178, 0.25);
     }
+  }
+  :root[data-theme="dark"] ::selection {
+    background: rgba(147, 153, 178, 0.25);
   }
 
   @media (prefers-reduced-motion: reduce) {
